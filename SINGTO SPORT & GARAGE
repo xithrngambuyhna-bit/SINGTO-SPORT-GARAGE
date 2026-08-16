@@ -1,0 +1,71 @@
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- ==========================================
+-- ⚙️ ตั้งค่า ID รูปภาพ และ วิดีโอ INTRO (เปลี่ยนตรงนี้)
+-- ==========================================
+local VIDEO_INTRO_ID = "rbxassetid://0000000000" -- ใส่ Asset ID วิดีโอ Intro ของคุณ
+local PROFILE_IMAGE_ID = "rbxassetid://0000000000" -- ใส่ Asset ID รูปโปรไฟล์รูปเด็กวงกลมของคุณ
+
+-- ==========================================
+-- 1. สร้าง ScreenGui & Intro Video
+-- ==========================================
+local screenGui = script.Parent
+screenGui.ResetOnSpawn = false
+
+-- Intro Video Frame เต็มหน้าจอ
+local introFrame = Instance.new("Frame")
+introFrame.Name = "IntroFrame"
+introFrame.Size = UDim2.new(1, 0, 1, 0)
+introFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+introFrame.ZIndex = 100
+introFrame.Parent = screenGui
+
+local videoPlayer = Instance.new("VideoFrame")
+videoPlayer.Size = UDim2.new(1, 0, 1, 0)
+videoPlayer.Video = VIDEO_INTRO_ID
+videoPlayer.BackgroundTransparency = 1
+videoPlayer.ZIndex = 101
+videoPlayer.Parent = introFrame
+
+-- ==========================================
+-- 2. โครงสร้าง Main UI (หน้าหลัก)
+-- ==========================================
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 360, 0, 480)
+mainFrame.Position = UDim2.new(0.5, -180, 0.5, -240)
+mainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true -- สามารถกดลากขยับได้
+mainFrame.Visible = false -- ซ่อนไว้ก่อน วิดีโอเล่นจบค่อยขึ้น
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 15)
+mainCorner.Parent = mainFrame
+
+-- Title Bar Top
+local titleTop = Instance.new("TextLabel")
+titleTop.Text = "SINGTO SPORT & GARAGE"
+titleTop.Size = UDim2.new(0.6, 0, 0, 30)
+titleTop.Position = UDim2.new(0, 15, 0, 5)
+titleTop.TextColor3 = Color3.fromRGB(50, 220, 50)
+titleTop.BackgroundTransparency = 1
+titleTop.Font = Enum.Font.SourceSansBold
+titleTop.TextSize = 14
+titleTop.TextXAlignment = Enum.TextXAlignment.Left
+titleTop.Parent = mainFrame
+
+-- ปุ่มย่อ (-) และ ปุ่มปิด (X)
+local minBtn = Instance.new("TextButton")
+minBtn.Text = "-"
+minBtn.Size = UDim2.new(0, 30, 0, 30)
+minBtn.Position = UDim2.new(1, -65, 0, 5)
+minBtn
